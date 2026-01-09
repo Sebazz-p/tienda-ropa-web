@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="admin-header">
+  <h2 class="section-title">Admin · Productos</h2>
+  <a class="btn-primary" href="{{ url_for('main.admin_producto_nuevo') }}">+ Nuevo producto</a>
+</div>
+
+<!-- 🔍 BUSCADOR + FILTROS -->
+<form class="admin-filters" method="GET" action="{{ url_for('main.admin_productos') }}">
+  <input
+    class="admin-search"
+    type="text"
+    name="q"
+    placeholder="Buscar por nombre o descripción..."
+    value="{{ q }}"
+  >
+
+  <select class="admin-select" name="filtro">
+    <option value="todos" {% if filtro == "todos" %}selected{% endif %}>Todos</option>
+    <option value="ofertas" {% if filtro == "ofertas" %}selected{% endif %}>En oferta</option>
+    <option value="sin_stock" {% if filtro == "sin_stock" %}selected{% endif %}>Sin stock</option>
+    <option value="stock_bajo" {% if filtro == "stock_bajo" %}selected{% endif %}>Stock bajo (≤ 5)</option>
+  </select>
+
+  <button class="btn-small" type="submit">Aplicar</button>
+  <a class="btn-small" href="{{ url_for('main.admin_productos') }}">Limpiar</a>
+</form>
+
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Producto</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Oferta</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% if productos and productos|length > 0 %}
+        {% for p in productos %}
+        <tr>
+          <td>#{{ p.id }}</td>
+
+          <td class="admin-prod">
+            <img class="admin-thumb"
+                 src="{{ url_for('static', filename='imagenes/' ~ p.imagen) }}"
+                 alt="{{ p.nombre }}">
+            <div>
+              <div class="admin-prod-name">{{ p.nombre }}</div>
+              <div class="admin-prod-desc">{{ p.descripcion }}</div>
+            </div>
+          </td>
+
+          <td>${{ "%.2f"|format(p.precio) }}</td>
+
+          <td>
+            {% if p.stock <= 0 %}
+              <span class="tag tag-danger">Sin stock</span>
+            {% elif p.stock <= 5 %}
+              <span class="tag tag-warning">Bajo ({{ p.stock }})</span>
+            {% else %}
+              <span class="tag tag-ok">{{ p.stock }}</span>
+            {% endif %}
+          </td>
+
+          <td>
+            {% if p.en_oferta == 1 and p.descuento > 0 %}
+              <span class="tag tag-sale">-{{ p.descuento }}%</span>
+            {% else %}
+              <span class="tag">No</span>
+            {% endif %}
+          </td>
+
+          <td class="admin-actions">
+            <a class="btn-small" href="{{ url_for('main.admin_producto_editar', producto_id=p.id) }}">Editar</a>
+
+            <form method="POST" action="{{ url_for('main.admin_producto_duplicar', producto_id=p.id) }}">
+              <button class="btn-small" type="submit">Duplicar</button>
+            </form>
+
+            {% if p.en_oferta == 1 and p.descuento > 0 %}
+              <form method="POST" action="{{ url_for('main.admin_producto_oferta_quitar', producto_id=p.id) }}">
+                <button class="btn-small warning" type="submit">Quitar oferta</button>
+              </form>
+            {% else %}
+              <form method="POST" action="{{ url_for('main.admin_producto_oferta', producto_id=p.id) }}" class="oferta-form">
+                <input type="number" name="descuento" min="1" max="90" value="20" class="oferta-input">
+                <button class="btn-small success" type="submit">Oferta</button>
+              </form>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('main.admin_producto_eliminar', producto_id=p.id) }}"
+                  onsubmit="return confirm('¿Seguro que quieres eliminar este producto?');">
+              <button class="btn-small danger" type="submit">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="6" class="muted" style="padding:16px;">No hay productos para mostrar.</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

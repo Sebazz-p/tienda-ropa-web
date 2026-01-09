@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="account-card">
+  <h2 class="section-title">Mis pedidos</h2>
+  <p class="muted">
+    Próximamente: aquí verás tu historial de compras.
+  </p>
+
+  <a class="btn-secondary" href="{{ url_for('main.mi_cuenta') }}">Volver a mi cuenta</a>
+</div>
+
+{% endblock %}

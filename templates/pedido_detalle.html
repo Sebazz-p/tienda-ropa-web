@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="account-card">
+  <h2 class="section-title">Pedido #{{ pedido.id }}</h2>
+  <p class="muted">{{ pedido.fecha }} · Estado: <b>{{ pedido.estado }}</b></p>
+
+  <div class="orders-items">
+    {% for it in items %}
+      <div class="order-product">
+        <img src="{{ url_for('static', filename='imagenes/' ~ it.imagen) }}" alt="{{ it.nombre_producto }}">
+        <div class="order-product-info">
+          <div class="order-product-name">{{ it.nombre_producto }}</div>
+          <div class="order-product-meta">
+            ${{ "%.2f"|format(it.precio_unitario) }} · Cant: {{ it.cantidad }}
+          </div>
+        </div>
+        <div class="order-product-subtotal">
+          ${{ "%.2f"|format(it.subtotal) }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="carrito-total" style="margin-top:14px;">
+    <span>Total:</span>
+    <strong>${{ "%.2f"|format(pedido.total) }}</strong>
+  </div>
+
+  <a class="btn-secondary" href="{{ url_for('main.mis_pedidos') }}">Volver</a>
+</div>
+
+{% endblock %}

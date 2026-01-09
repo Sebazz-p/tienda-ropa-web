@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero hero-ofertas">
+  <h1>Ofertas</h1>
+  <p>Aprovecha descuentos por tiempo limitado 🔥</p>
+</section>
+
+<h2 class="section-title">Descuentos especiales</h2>
+
+<div class="productos">
+  {% for producto in productos %}
+  <article class="card">
+    <div class="card-badge badge-oferta">-{{ producto.descuento }}%</div>
+
+
+    <div class="img-container">
+      <img src="{{ url_for('static', filename='imagenes/' ~ producto['imagen']) }}"
+           alt="{{ producto['nombre'] }}" loading="lazy">
+    </div>
+
+    <div class="card-body">
+      <h3 class="card-title">{{ producto['nombre'] }}</h3>
+      <p class="card-desc">{{ producto['descripcion'] }}</p>
+
+      <div class="card-footer ofertas-footer">
+        <div class="price-stack">
+          <span class="price-old">${{ "%.2f"|format(producto['precio']) }}</span>
+          <span class="price-new">${{ "%.2f"|format(producto['precio_oferta']) }}</span>
+        </div>
+
+        <form method="POST" action="{{ url_for('main.index') }}">
+          <input type="hidden" name="producto_id" value="{{ producto['id'] }}">
+          <input type="hidden" name="cantidad" value="1">
+          <button class="btn-add" type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

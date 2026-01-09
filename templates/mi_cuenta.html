@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="account-wrap">
+  <div class="account-card">
+    <h2 class="section-title">Mi cuenta</h2>
+
+    <div class="account-row">
+      <span class="account-label">Usuario</span>
+      <span class="account-value">{{ user.username }}</span>
+    </div>
+
+    <div class="account-row">
+      <span class="account-label">Correo</span>
+      <span class="account-value">{{ user.email }}</span>
+    </div>
+
+    <div class="account-row">
+      <span class="account-label">Rol</span>
+      <span class="account-value">
+        {% if user.is_admin == 1 %}
+          Administrador
+        {% else %}
+          Cliente
+        {% endif %}
+      </span>
+    </div>
+
+    <div class="account-actions">
+      <a class="btn-secondary" href="{{ url_for('main.mis_pedidos') }}">Mis pedidos</a>
+      <a class="btn-secondary" href="{{ url_for('main.carrito') }}">Ir al carrito</a>
+      <a class="btn-primary" href="{{ url_for('main.logout') }}">Cerrar sesión</a>
+    </div>
+  </div>
+
+  <div class="account-tip">
+    <h3>Tip</h3>
+    <p>Aquí podrás ver tu historial de compras cuando activemos el módulo de pedidos.</p>
+  </div>
+</div>
+
+{% endblock %}

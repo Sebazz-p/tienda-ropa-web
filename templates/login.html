@@ -1,0 +1,19 @@
+    {% extends "base.html" %}
+
+    {% block content %}
+    <div class="login-container">
+        <h2 class="section-title">Iniciar sesión</h2>
+        
+        <form method="POST" action="{{ url_for('main.login') }}" class="form-container">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="Ingresa tu correo" required>
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required>
+
+        <button type="submit" class="btn-submit">Iniciar sesión</button>
+        </form>
+
+        <p class="register-link">¿No tienes cuenta? <a href="{{ url_for('main.register') }}">Registrate aquí</a></p>
+    </div>
+    {% endblock %}

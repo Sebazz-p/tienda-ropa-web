@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="carrito-container">
+  <h2 class="section-title">Carrito de Compras</h2>
+
+  {% if carrito and carrito|length > 0 %}
+  <table class="carrito-table">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Subtotal</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in carrito %}
+      <tr>
+        <td class="carrito-producto">
+          <img
+            src="{{ url_for('static', filename='imagenes/' ~ item.imagen) }}"
+            alt="{{ item.nombre }}"
+            class="carrito-img"
+          >
+          <span>{{ item.nombre }}</span>
+        </td>
+
+      <td class="cantidad-control">
+  <form method="POST"
+        action="{{ url_for('main.carrito_sub', producto_id=item.id) }}"
+        class="cantidad-form">
+    <button type="submit" class="btn-cantidad">−</button>
+  </form>
+
+  <span class="cantidad-num">{{ item.cantidad }}</span>
+
+  <form method="POST"
+        action="{{ url_for('main.carrito_add', producto_id=item.id) }}"
+        class="cantidad-form">
+    <button type="submit" class="btn-cantidad">+</button>
+  </form>
+</td>
+
+
+        <td>${{ "%.2f"|format(item.precio) }}</td>
+
+        <td>${{ "%.2f"|format(item.subtotal) }}</td>
+
+        <!-- 🔴 BOTÓN QUITAR -->
+        <td>
+          <form method="POST"
+                action="{{ url_for('main.carrito_remove', producto_id=item.id) }}">
+            <button type="submit" class="btn-remove">
+              Quitar
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <form method="POST" action="{{ url_for('main.carrito_vaciar') }}">
+  <button type="submit" class="btn-secondary">
+    Vaciar carrito
+  </button>
+</form>
+
+
+  <div class="carrito-total">
+    <span>Total:</span>
+    <strong>${{ "%.2f"|format(total) }}</strong>
+  </div>
+
+  <div class="carrito-actions">
+    <a href="{{ url_for('main.index') }}" class="btn-secondary">
+      Seguir comprando
+    </a>
+    <a href="{{ url_for('main.checkout') }}" class="btn-checkout">
+  Proceder a la compra
+</a>
+
+  </div>
+
+  {% else %}
+    <p class="carrito-vacio">Tu carrito está vacío.</p>
+    <a href="{{ url_for('main.index') }}" class="btn-secondary">
+      Volver a la tienda
+    </a>
+  {% endif %}
+</div>
+{% endblock %}

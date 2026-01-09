@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="section-title">Productos</h2>
+
+<div class="productos">
+  {% for producto in productos %}
+  <article class="card">
+    <div class="card-badge">Nuevo</div>
+
+    <div class="img-container">
+      <img
+        id="img-{{ producto['id'] }}"
+        src="{{ url_for('static', filename='imagenes/' ~ producto['imagen']) }}"
+        alt="{{ producto['nombre'] }}"
+        loading="lazy"
+      >
+    </div>
+
+    {% if producto['imagenes_extra'] %}
+    <div class="thumbs">
+      {% for img in producto['imagenes_extra'].split(',') %}
+      <button class="thumb" type="button" onclick="cambiarImagen('{{ producto['id'] }}', '{{ img.strip() }}')">
+        <img src="{{ url_for('static', filename='imagenes/' ~ img.strip()) }}" alt="miniatura">
+      </button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="card-body">
+      <h3 class="card-title">{{ producto['nombre'] }}</h3>
+      <p class="card-desc">{{ producto['descripcion'] }}</p>
+
+      <div class="card-footer">
+        <span class="price">${{ "%.2f"|format(producto['precio']) }}</span>
+        <!-- Formulario para agregar al carrito -->
+        <form method="POST" action="{{ url_for('main.index') }}">
+          <input type="hidden" name="producto_id" value="{{ producto['id'] }}">
+          <input type="number" name="cantidad" value="1" min="1" max="10">
+          <button class="btn-add" type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% endblock %}

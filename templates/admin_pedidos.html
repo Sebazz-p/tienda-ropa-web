@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="admin-header">
+  <h2 class="section-title">Admin · Pedidos</h2>
+  <a class="btn-secondary" href="{{ url_for('main.admin_panel') }}">Volver al panel</a>
+</div>
+
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Fecha</th>
+        <th>Usuario</th>
+        <th>Total</th>
+        <th>Estado</th>
+        <th>Cambiar</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in pedidos %}
+      <tr>
+        <td>#{{ p.id }}</td>
+        <td>{{ p.fecha }}</td>
+        <td>{{ p.username }} <br><span class="muted">{{ p.email }}</span></td>
+        <td>${{ "%.2f"|format(p.total) }}</td>
+        <td><b>{{ p.estado }}</b></td>
+        <td>
+          <form method="POST" action="{{ url_for('main.admin_pedido_estado', pedido_id=p.id) }}" style="display:flex; gap:8px;">
+            <select name="estado" class="admin-select">
+              {% for e in ["pendiente","enviado","completado","cancelado"] %}
+                <option value="{{ e }}" {% if p.estado == e %}selected{% endif %}>{{ e }}</option>
+              {% endfor %}
+            </select>
+            <button class="btn-small" type="submit">Guardar</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

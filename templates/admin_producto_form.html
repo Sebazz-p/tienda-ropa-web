@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="account-card">
+  <h2 class="section-title">
+    {% if modo == "nuevo" %}Nuevo producto{% else %}Editar producto{% endif %}
+  </h2>
+
+  <form method="POST" class="admin-form">
+    <label class="form-label">Nombre *</label>
+    <input class="form-input" type="text" name="nombre" required
+           value="{{ producto.nombre if producto else '' }}">
+
+    <label class="form-label">Descripción *</label>
+    <textarea class="form-input" name="descripcion" rows="3" required>{{ producto.descripcion if producto else '' }}</textarea>
+
+    <div class="form-grid">
+      <div>
+        <label class="form-label">Precio *</label>
+        <input class="form-input" type="number" step="0.01" name="precio" required
+               value="{{ producto.precio if producto else '' }}">
+      </div>
+      <div>
+        <label class="form-label">Stock *</label>
+        <input class="form-input" type="number" name="stock" required
+               value="{{ producto.stock if producto else '' }}">
+      </div>
+    </div>
+
+    <label class="form-label">Imagen principal (nombre archivo) *</label>
+    <input class="form-input" type="text" name="imagen" required
+           placeholder="ej: hoodie_beige.jpg"
+           value="{{ producto.imagen if producto else '' }}">
+
+    <label class="form-label">Imágenes extra (separadas por coma)</label>
+    <input class="form-input" type="text" name="imagenes_extra"
+           placeholder="ej: img1.jpg, img2.jpg"
+           value="{{ producto.imagenes_extra if producto else '' }}">
+
+    <div class="form-grid">
+      <div>
+        <label class="form-label">¿En oferta?</label>
+        <select class="form-input" name="en_oferta">
+          <option value="0" {% if producto and producto.en_oferta == 0 %}selected{% endif %}>No</option>
+          <option value="1" {% if producto and producto.en_oferta == 1 %}selected{% endif %}>Sí</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Descuento (%)</label>
+        <input class="form-input" type="number" name="descuento" min="0" max="90"
+               value="{{ producto.descuento if producto else 0 }}">
+      </div>
+    </div>
+
+    <div class="account-actions">
+      <a class="btn-secondary" href="{{ url_for('main.admin_productos') }}">Cancelar</a>
+      <button class="btn-primary" type="submit">
+        {% if modo == "nuevo" %}Crear{% else %}Guardar cambios{% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="admin-panel">
+
+  <div class="admin-welcome">
+    <h2>Panel de Administrador</h2>
+    <p>Bienvenido, <b>{{ session.get("username") }}</b>. Control rápido de tu tienda.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="admin-cards">
+    <div class="admin-card">
+      <div class="admin-card-label">Productos</div>
+      <div class="admin-card-value">{{ total_productos }}</div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-label">Usuarios</div>
+      <div class="admin-card-value">{{ total_usuarios }}</div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-label">En oferta</div>
+      <div class="admin-card-value">{{ total_ofertas }}</div>
+    </div>
+<a class="btn-secondary" href="{{ url_for('main.admin_pedidos') }}">Ver pedidos</a>
+
+    <div class="admin-card {% if sin_stock > 0 %}admin-card-alert{% endif %}">
+      <div class="admin-card-label">Sin stock</div>
+      <div class="admin-card-value">{{ sin_stock }}</div>
+      {% if sin_stock > 0 %}
+        <div class="admin-card-hint">Revisa stock urgente</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ACCIONES -->
+  <div class="admin-actions">
+   <a class="btn-secondary" href="{{ url_for('main.admin_productos') }}">Gestionar productos</a>
+<a class="btn-secondary" href="{{ url_for('main.admin_producto_nuevo') }}">+ Nuevo producto</a>
+
+    <a class="btn-secondary" href="{{ url_for('main.index') }}">Volver a la tienda</a>
+  </div>
+
+  <!-- ÚLTIMOS PRODUCTOS -->
+  <div class="admin-section">
+    <h3 class="admin-section-title">Últimos productos agregados</h3>
+
+    {% if ultimos and ultimos|length > 0 %}
+      <div class="admin-last-grid">
+        {% for p in ultimos %}
+          <div class="admin-last-item">
+            <img class="admin-last-img"
+                 src="{{ url_for('static', filename='imagenes/' ~ p['imagen']) }}"
+                 alt="{{ p['nombre'] }}">
+            <div class="admin-last-info">
+              <div class="admin-last-name">{{ p['nombre'] }}</div>
+              <div class="admin-last-meta">
+                <span>${{ "%.2f"|format(p['precio']) }}</span>
+                <span class="dot">•</span>
+                <span>Stock: {{ p['stock'] }}</span>
+              </div>
+
+              <div class="admin-last-actions">
+                <a class="btn-small" href="{{ url_for('main.admin_producto_editar', producto_id=p['id']) }}">Editar</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="admin-empty">No hay productos aún.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
